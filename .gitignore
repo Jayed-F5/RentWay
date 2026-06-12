@@ -1,0 +1,14 @@
+# Compiled files
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Config with sensitive data (optional - only if it contains passwords)
+src/main/resources/config.properties

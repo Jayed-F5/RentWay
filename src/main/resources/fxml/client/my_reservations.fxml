@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane
+    style="-fx-background-color: #02030A;"
+    xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.locationvoitures.controller.client.MyReservationsController">
+
+    <!-- SIDEBAR -->
+    <VBox alignment="TOP_CENTER" prefWidth="380.0"
+          style="-fx-background-color: linear-gradient(to bottom, #0d1b2a, #05071F);"
+          AnchorPane.bottomAnchor="0.0" AnchorPane.topAnchor="0.0"
+          AnchorPane.leftAnchor="0.0">
+
+        <Label text="👤" style="-fx-font-size: 56px;">
+            <VBox.margin><Insets top="50.0" bottom="10.0"/></VBox.margin>
+        </Label>
+
+        <Label fx:id="welcomeLabel" text="Utilisateur" textFill="#e7e5e5">
+            <font><Font name="System Bold" size="18.0"/></font>
+            <VBox.margin><Insets bottom="40.0"/></VBox.margin>
+        </Label>
+
+        <Button fx:id="btnDashboard" text="  Tableau de bord"
+                alignment="BASELINE_LEFT" graphicTextGap="16.0"
+                prefHeight="54.0" prefWidth="380.0"
+                onAction="#showDashboard" stylesheets="@/css/color.css"
+                style="-fx-font-size: 14px;">
+            <graphic><ImageView fitHeight="22.0" fitWidth="24.0" preserveRatio="true">
+                <image><Image url="@/images/icons8_Home_32px.png"/></image>
+            </ImageView></graphic>
+            <padding><Insets left="36.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnCars" text="  Voitures"
+                alignment="BASELINE_LEFT" graphicTextGap="16.0"
+                prefHeight="54.0" prefWidth="380.0"
+                onAction="#showCars" stylesheets="@/css/color.css"
+                style="-fx-font-size: 14px;">
+            <graphic><ImageView fitHeight="22.0" fitWidth="24.0" preserveRatio="true">
+                <image><Image url="@/images/icons8_Xbox_Menu_32px.png"/></image>
+            </ImageView></graphic>
+            <padding><Insets left="36.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnReservations" text="  Réservations"
+                alignment="BASELINE_LEFT" graphicTextGap="16.0"
+                prefHeight="54.0" prefWidth="380.0"
+                onAction="#showReservations" stylesheets="@/css/color.css"
+                style="-fx-background-color: #1e3a5f; -fx-text-fill: white; -fx-font-size: 14px;">
+            <graphic><ImageView fitHeight="22.0" fitWidth="24.0" preserveRatio="true">
+                <image><Image url="@/images/icons8_Open_Envelope_32px.png"/></image>
+            </ImageView></graphic>
+            <padding><Insets left="36.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnProfile" text="  Mon Profil"
+                alignment="BASELINE_LEFT" graphicTextGap="16.0"
+                prefHeight="54.0" prefWidth="380.0"
+                onAction="#showProfile" stylesheets="@/css/color.css"
+                style="-fx-font-size: 14px;">
+            <graphic><ImageView fitHeight="22.0" fitWidth="24.0" preserveRatio="true">
+                <image><Image url="@/images/icons8_Home_32px.png"/></image>
+            </ImageView></graphic>
+            <padding><Insets left="36.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnSignout" text="  Déconnexion"
+                alignment="BASELINE_LEFT" graphicTextGap="16.0"
+                prefHeight="54.0" prefWidth="380.0"
+                onAction="#handleLogout" stylesheets="@/css/color.css"
+                style="-fx-font-size: 14px;">
+            <graphic><ImageView fitHeight="22.0" fitWidth="24.0" preserveRatio="true">
+                <image><Image url="@/images/icons8_Sign_Out_32px.png"/></image>
+            </ImageView></graphic>
+            <padding><Insets left="36.0"/></padding>
+        </Button>
+
+    </VBox>
+
+    <!-- MAIN CONTENT -->
+    <AnchorPane
+        AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+        AnchorPane.leftAnchor="380.0" AnchorPane.rightAnchor="0.0">
+
+        <!-- TOP BAR -->
+        <HBox layoutX="0" layoutY="0" prefHeight="64"
+              alignment="CENTER_LEFT"
+              style="-fx-background-color: #05071F; -fx-padding: 0 24 0 40;"
+              AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+            <Label text="Mes Réservations" textFill="#e7e5e5">
+                <font><Font name="System Bold" size="26.0"/></font>
+            </Label>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label fx:id="topBarNameLabel" text="" textFill="#e7e5e5">
+                <font><Font name="System Bold" size="13.0"/></font>
+            </Label>
+            <Pane prefWidth="10"/>
+            <Label text="🔵  CLIENT" textFill="#26bfbc">
+                <font><Font name="System Bold" size="13.0"/></font>
+            </Label>
+            <Pane prefWidth="20"/>
+            <HBox spacing="6" alignment="CENTER">
+                <Button text="－" onAction="#handleMinimize"
+                        style="-fx-background-color: #1e3a5f; -fx-text-fill: white; -fx-font-size: 13px; -fx-cursor: hand; -fx-background-radius: 4; -fx-min-width: 30; -fx-min-height: 24; -fx-padding: 2 10 2 10;"/>
+                <Button text="✕" onAction="#handleClose"
+                        style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-size: 13px; -fx-cursor: hand; -fx-background-radius: 4; -fx-min-width: 30; -fx-min-height: 24; -fx-padding: 2 10 2 10;"/>
+            </HBox>
+        </HBox>
+
+        <!-- FILTER BAR -->
+        <HBox layoutX="40.0" layoutY="84.0" spacing="16" alignment="CENTER_LEFT">
+            <Label text="Filtrer :" textFill="#B7C3D7">
+                <font><Font size="14.0"/></font>
+            </Label>
+            <ComboBox fx:id="filterStatus" prefWidth="200" prefHeight="36"
+                      style="-fx-background-color: #05071F; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 6;"/>
+            <Label fx:id="countLabel" text="0 réservation(s)" textFill="#475569">
+                <font><Font size="13.0"/></font>
+            </Label>
+        </HBox>
+
+        <!-- TABLE HEADER -->
+        <HBox layoutX="40.0" layoutY="134.0" prefHeight="46.0"
+              alignment="CENTER_LEFT"
+              style="-fx-background-color: #0d1b2a; -fx-background-radius: 10 10 0 0; -fx-padding: 0 10 0 24;"
+              AnchorPane.leftAnchor="40" AnchorPane.rightAnchor="40">
+            <Label text="Voiture" textFill="#B7C3D7" prefWidth="550">
+                <font><Font name="System Bold" size="13.0"/></font>
+            </Label>
+            <Label text="Début" textFill="#B7C3D7" prefWidth="230">
+                <font><Font name="System Bold" size="13.0"/></font>
+            </Label>
+            <Label text="Fin" textFill="#B7C3D7" prefWidth="230">
+                <font><Font name="System Bold" size="13.0"/></font>
+            </Label>
+            <Label text="Durée" textFill="#B7C3D7" prefWidth="150">
+                <font><Font name="System Bold" size="13.0"/></font>
+            </Label>
+            <Label text="Prix" textFill="#B7C3D7" prefWidth="200">
+                <font><Font name="System Bold" size="13.0"/></font>
+            </Label>
+            <Label text="Statut" textFill="#B7C3D7" prefWidth="200">
+                <font><Font name="System Bold" size="13.0"/></font>
+            </Label>
+        </HBox>
+
+        <!-- SCROLLABLE LIST -->
+        <ScrollPane layoutX="40.0" layoutY="180.0"
+                    stylesheets="@/css/color.css"
+                    fitToWidth="true"
+                    AnchorPane.leftAnchor="40" AnchorPane.rightAnchor="40"
+                    AnchorPane.bottomAnchor="20" AnchorPane.topAnchor="180">
+            <content>
+                <VBox fx:id="reservationList" spacing="4.0"
+                      style="-fx-background-color: #02030A;">
+                    <padding><Insets top="5.0" right="5.0" bottom="5.0" left="5.0"/></padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+
+    </AnchorPane>
+
+</AnchorPane>

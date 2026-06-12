@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane
+    style="-fx-background-color: #02030A;"
+    xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.locationvoitures.controller.client.ProfileController">
+
+    <!-- SIDEBAR -->
+        <VBox alignment="TOP_CENTER" prefWidth="380.0"
+          style="-fx-background-color: linear-gradient(to bottom, #0d1b2a, #05071F);"
+          AnchorPane.bottomAnchor="0.0" AnchorPane.topAnchor="0.0"
+          AnchorPane.leftAnchor="0.0">
+
+        <Label text="👤" style="-fx-font-size: 56px;">
+            <VBox.margin><Insets top="50.0" bottom="10.0"/></VBox.margin>
+        </Label>
+
+        <Label fx:id="welcomeLabel" text="Utilisateur" textFill="#e7e5e5">
+            <font><Font name="System Bold" size="18.0"/></font>
+            <VBox.margin><Insets bottom="40.0"/></VBox.margin>
+        </Label>
+
+        <Button fx:id="btnDashboard" text="Mon Profil"
+                alignment="BASELINE_LEFT" graphicTextGap="16.0"
+                prefHeight="54.0" prefWidth="380.0"
+                onAction="#showDashboard" stylesheets="@/css/color.css"
+                style="-fx-font-size: 14px;">
+            <graphic>
+                <ImageView fitHeight="22.0" fitWidth="24.0" preserveRatio="true">
+                    <image><Image url="@/images/icons8_Home_32px.png"/></image>
+                </ImageView>
+            </graphic>
+            <padding><Insets left="36.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnCars" text="  Voitures"
+                alignment="BASELINE_LEFT" graphicTextGap="16.0"
+                prefHeight="54.0" prefWidth="380.0"
+                onAction="#showCars" stylesheets="@/css/color.css"
+                                style="-fx-font-size: 14px;">
+
+            <graphic>
+                <ImageView fitHeight="22.0" fitWidth="24.0" preserveRatio="true">
+                    <image><Image url="@/images/icons8_Xbox_Menu_32px.png"/></image>
+                </ImageView>
+            </graphic>
+            <padding><Insets left="36.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnReservations" text="  Réservations"
+                alignment="BASELINE_LEFT" graphicTextGap="16.0"
+                prefHeight="54.0" prefWidth="380.0"
+                onAction="#showReservations" stylesheets="@/css/color.css"
+                                                style="-fx-font-size: 14px;">
+
+            <graphic>
+                <ImageView fitHeight="22.0" fitWidth="24.0" preserveRatio="true">
+                    <image><Image url="@/images/icons8_Open_Envelope_32px.png"/></image>
+                </ImageView>
+            </graphic>
+            <padding><Insets left="36.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnProfile" text="  Mon Profil"
+                alignment="BASELINE_LEFT" graphicTextGap="16.0"
+                prefHeight="54.0" prefWidth="380.0"
+                onAction="#showProfile" stylesheets="@/css/color.css"
+                style="-fx-background-color: #1e3a5f; -fx-text-fill: white; -fx-font-size: 14px;">
+            <graphic>
+                <ImageView fitHeight="22.0" fitWidth="24.0" preserveRatio="true">
+                    <image><Image url="@/images/icons8_Home_32px.png"/></image>
+                </ImageView>
+            </graphic>
+            <padding><Insets left="36.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnSignout" text="  Déconnexion"
+                alignment="BASELINE_LEFT" graphicTextGap="16.0"
+                prefHeight="54.0" prefWidth="380.0"
+                onAction="#handleLogout" stylesheets="@/css/color.css"
+                style="-fx-font-size: 14px;">
+            <graphic>
+                <ImageView fitHeight="22.0" fitWidth="24.0" preserveRatio="true">
+                    <image><Image url="@/images/icons8_Sign_Out_32px.png"/></image>
+                </ImageView>
+            </graphic>
+            <padding><Insets left="36.0"/></padding>
+        </Button>
+
+    </VBox>
+
+    <!-- MAIN CONTENT -->
+    <AnchorPane
+        style="-fx-background-color: #02030A;"
+        AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+        AnchorPane.leftAnchor="380.0" AnchorPane.rightAnchor="0.0">
+
+        <!-- TOP BAR -->
+        <HBox layoutX="0" layoutY="0" prefHeight="64"
+              alignment="CENTER_LEFT"
+              style="-fx-background-color: #05071F; -fx-padding: 0 24 0 40;"
+              AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+            <Label text="Tableau de bord" textFill="#e7e5e5">
+                <font><Font name="System Bold" size="26.0"/></font>
+            </Label>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <HBox spacing="6" alignment="CENTER">
+                <Button text="－" onAction="#handleMinimize"
+                        style="-fx-background-color: #1e3a5f; -fx-text-fill: white; -fx-font-size: 13px; -fx-cursor: hand; -fx-background-radius: 4; -fx-min-width: 30; -fx-min-height: 24; -fx-padding: 2 10 2 10;"/>
+                <Button text="✕" onAction="#handleClose"
+                        style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-size: 13px; -fx-cursor: hand; -fx-background-radius: 4; -fx-min-width: 30; -fx-min-height: 24; -fx-padding: 2 10 2 10;"/>
+            </HBox>
+        </HBox>
+
+
+        <!-- SCROLLABLE CONTENT -->
+        <ScrollPane
+            fitToWidth="true"
+            AnchorPane.topAnchor="64" AnchorPane.bottomAnchor="0"
+            AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
+            style="-fx-background: #02030A; -fx-background-color: #02030A; -fx-border-color: transparent;">
+
+            <content>
+                <VBox spacing="30" style="-fx-background-color: #02030A;">
+                    <padding><Insets top="40" bottom="40" left="60" right="60"/></padding>
+
+                    <!-- INFO SECTION -->
+                    <VBox spacing="20"
+                          style="-fx-background-color: #0d1b2a; -fx-background-radius: 12; -fx-border-color: #1e3a5f; -fx-border-width: 1; -fx-border-radius: 12; -fx-padding: 30;">
+
+                        <Label text="Informations personnelles" textFill="#e7e5e5">
+                            <font><Font name="System Bold" size="16.0"/></font>
+                        </Label>
+
+                        <!-- Nom -->
+                        <VBox spacing="8">
+                            <Label text="NOM COMPLET" textFill="#B7C3D7"><font><Font size="11.0"/></font></Label>
+                            <TextField fx:id="fullNameField"
+                                       style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 14 10 14; -fx-font-size: 14px;"/>
+                        </VBox>
+
+                        <!-- Email + Phone -->
+                        <HBox spacing="20">
+                            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="EMAIL" textFill="#B7C3D7"><font><Font size="11.0"/></font></Label>
+                                <TextField fx:id="emailField"
+                                           style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 14 10 14; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="TÉLÉPHONE" textFill="#B7C3D7"><font><Font size="11.0"/></font></Label>
+                                <TextField fx:id="phoneField"
+                                           style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 14 10 14; -fx-font-size: 14px;"/>
+                            </VBox>
+                        </HBox>
+
+                        <Label fx:id="infoMessage" text="" textFill="#26bfbc" wrapText="true"><font><Font size="12.0"/></font></Label>
+                        <Label fx:id="infoError" text="" textFill="#fa5f7e" wrapText="true"><font><Font size="12.0"/></font></Label>
+
+                        <Button text="Enregistrer les modifications" onAction="#handleSaveInfo"
+                                style="-fx-background-color: #2a73ff; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-size: 14px; -fx-padding: 12 24 12 24;"/>
+                    </VBox>
+
+                    <!-- PASSWORD SECTION -->
+                    <VBox spacing="20"
+                          style="-fx-background-color: #0d1b2a; -fx-background-radius: 12; -fx-border-color: #1e3a5f; -fx-border-width: 1; -fx-border-radius: 12; -fx-padding: 30;">
+
+                        <Label text="Changer le mot de passe" textFill="#e7e5e5">
+                            <font><Font name="System Bold" size="16.0"/></font>
+                        </Label>
+
+                        <VBox spacing="8">
+                            <Label text="MOT DE PASSE ACTUEL" textFill="#B7C3D7"><font><Font size="11.0"/></font></Label>
+                            <PasswordField fx:id="currentPasswordField"
+                                           style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 14 10 14; -fx-font-size: 14px;"/>
+                        </VBox>
+
+                        <HBox spacing="20">
+                            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="NOUVEAU MOT DE PASSE" textFill="#B7C3D7"><font><Font size="11.0"/></font></Label>
+                                <PasswordField fx:id="newPasswordField"
+                                               style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 14 10 14; -fx-font-size: 14px;"/>
+                            </VBox>
+                            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                <Label text="CONFIRMER" textFill="#B7C3D7"><font><Font size="11.0"/></font></Label>
+                                <PasswordField fx:id="confirmPasswordField"
+                                               style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 14 10 14; -fx-font-size: 14px;"/>
+                            </VBox>
+                        </HBox>
+
+                        <Label fx:id="pwMessage" text="" textFill="#26bfbc" wrapText="true"><font><Font size="12.0"/></font></Label>
+                        <Label fx:id="pwError" text="" textFill="#fa5f7e" wrapText="true"><font><Font size="12.0"/></font></Label>
+
+                        <Button text="Changer le mot de passe" onAction="#handleChangePassword"
+                                style="-fx-background-color: #065f46; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-size: 14px; -fx-padding: 12 24 12 24;"/>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+
+    </AnchorPane>
+
+
+</AnchorPane>

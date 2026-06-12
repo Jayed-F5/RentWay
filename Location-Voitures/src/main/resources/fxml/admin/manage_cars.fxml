@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="680.0" prefWidth="1100.0"
+    style="-fx-background-color: #02030A;"
+    xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.locationvoitures.controller.admin.ManageCarsController">
+
+    <!-- SIDEBAR -->
+    <VBox alignment="TOP_CENTER" prefHeight="680.0" prefWidth="220.0"
+          style="-fx-background-color: #05071F;"
+          AnchorPane.bottomAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <Label text="⚙" style="-fx-font-size: 44px; -fx-text-fill: #fa5f7e;">
+            <VBox.margin><Insets top="40.0" bottom="6.0"/></VBox.margin>
+        </Label>
+        <Label text="Admin Panel" textFill="#fa5f7e">
+            <font><Font name="System Bold" size="13.0"/></font>
+            <VBox.margin><Insets bottom="30.0"/></VBox.margin>
+        </Label>
+
+        <Button fx:id="btnDashboard" text="  Dashboard"
+                alignment="BASELINE_LEFT" graphicTextGap="14.0"
+                prefHeight="44.0" prefWidth="220.0"
+                onAction="#goBack" stylesheets="@/css/color.css">
+            <graphic>
+                <ImageView fitHeight="18.0" fitWidth="20.0" preserveRatio="true">
+                    <image><Image url="@/images/icons8_Home_32px.png"/></image>
+                </ImageView>
+            </graphic>
+            <padding><Insets left="30.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnCars" text="  Voitures"
+                alignment="BASELINE_LEFT" graphicTextGap="14.0"
+                prefHeight="44.0" prefWidth="220.0"
+                onAction="#showCars" stylesheets="@/css/color.css"
+                style="-fx-background-color: #1e3a5f; -fx-text-fill: white;">
+            <graphic>
+                <ImageView fitHeight="18.0" fitWidth="20.0" preserveRatio="true">
+                    <image><Image url="@/images/icons8_Xbox_Menu_32px.png"/></image>
+                </ImageView>
+            </graphic>
+            <padding><Insets left="30.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnReservations" text="  Réservations"
+                alignment="BASELINE_LEFT" graphicTextGap="14.0"
+                prefHeight="44.0" prefWidth="220.0"
+                onAction="#showReservations" stylesheets="@/css/color.css">
+            <graphic>
+                <ImageView fitHeight="18.0" fitWidth="20.0" preserveRatio="true">
+                    <image><Image url="@/images/icons8_Open_Envelope_32px.png"/></image>
+                </ImageView>
+            </graphic>
+            <padding><Insets left="30.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnClients" text="  Clients"
+                alignment="BASELINE_LEFT" graphicTextGap="14.0"
+                prefHeight="44.0" prefWidth="220.0"
+                onAction="#showClients" stylesheets="@/css/color.css">
+            <graphic>
+                <ImageView fitHeight="18.0" fitWidth="20.0" preserveRatio="true">
+                    <image><Image url="@/images/icons8_Open_Envelope_32px.png"/></image>
+                </ImageView>
+            </graphic>
+            <padding><Insets left="30.0"/></padding>
+        </Button>
+
+        <Button fx:id="btnSignout" text="  Déconnexion"
+                alignment="BASELINE_LEFT" graphicTextGap="14.0"
+                prefHeight="44.0" prefWidth="220.0"
+                onAction="#handleLogout" stylesheets="@/css/color.css">
+            <graphic>
+                <ImageView fitHeight="18.0" fitWidth="20.0" preserveRatio="true">
+                    <image><Image url="@/images/icons8_Sign_Out_32px.png"/></image>
+                </ImageView>
+            </graphic>
+            <padding><Insets left="30.0"/></padding>
+        </Button>
+
+    </VBox>
+
+    <!-- MAIN CONTENT -->
+    <AnchorPane layoutX="220.0" prefHeight="680.0" prefWidth="880.0"
+                style="-fx-background-color: #02030A;"
+                AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                AnchorPane.rightAnchor="0.0">
+
+        <!-- TOP BAR -->
+        <HBox layoutX="0" layoutY="0" prefWidth="880" prefHeight="50"
+              alignment="CENTER_LEFT"
+              style="-fx-background-color: #05071F; -fx-padding: 0 16 0 30;">
+            <Label text="Gestion des Voitures" textFill="#e7e5e5">
+                <font><Font name="System Bold" size="20.0"/></font>
+            </Label>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" prefHeight="28" prefWidth="200"
+                       promptText="🔍  Rechercher..."
+                       style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 2em; -fx-background-radius: 2em; -fx-prompt-text-fill: gray; -fx-padding: 4 12 4 12;"/>
+            <Pane prefWidth="16"/>
+            <Label text="🔴  ADMIN" textFill="#fa5f7e">
+                <font><Font name="System Bold" size="12.0"/></font>
+            </Label>
+            <Pane prefWidth="16"/>
+            <HBox spacing="4" alignment="CENTER">
+                <Button text="－" onAction="#handleMinimize"
+                        style="-fx-background-color: #1e3a5f; -fx-text-fill: white; -fx-font-size: 10px; -fx-cursor: hand; -fx-background-radius: 3; -fx-min-width: 22; -fx-min-height: 18; -fx-padding: 2 6 2 6;"/>
+                <Button text="✕" onAction="#handleClose"
+                        style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-size: 10px; -fx-cursor: hand; -fx-background-radius: 3; -fx-min-width: 22; -fx-min-height: 18; -fx-padding: 2 6 2 6;"/>
+            </HBox>
+        </HBox>
+
+        <!-- ADD/EDIT FORM -->
+        <VBox layoutX="30" layoutY="65" prefWidth="820"
+              style="-fx-background-color: #0d1b2a; -fx-background-radius: 10; -fx-border-color: #1e3a5f; -fx-border-width: 1; -fx-border-radius: 10; -fx-padding: 16;">
+
+            <Label text="Ajouter / Modifier une voiture" textFill="#e7e5e5">
+                <font><Font name="System Bold" size="13.0"/></font>
+                <VBox.margin><Insets bottom="10.0"/></VBox.margin>
+            </Label>
+
+            <HBox spacing="12">
+                <VBox spacing="4" prefWidth="140">
+                    <Label text="MARQUE" textFill="#B7C3D7"><font><Font size="10.0"/></font></Label>
+                    <TextField fx:id="brandField" promptText="ex: Renault"
+                               style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 10 6 10;"/>
+                </VBox>
+                <VBox spacing="4" prefWidth="140">
+                    <Label text="MODELE" textFill="#B7C3D7"><font><Font size="10.0"/></font></Label>
+                    <TextField fx:id="modelField" promptText="ex: Clio"
+                               style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 10 6 10;"/>
+                </VBox>
+                <VBox spacing="4" prefWidth="80">
+                    <Label text="ANNEE" textFill="#B7C3D7"><font><Font size="10.0"/></font></Label>
+                    <TextField fx:id="yearField" promptText="2023"
+                               style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 10 6 10;"/>
+                </VBox>
+                <VBox spacing="4" prefWidth="120">
+                    <Label text="PLAQUE" textFill="#B7C3D7"><font><Font size="10.0"/></font></Label>
+                    <TextField fx:id="plateField" promptText="ex: ABC-001"
+                               style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 10 6 10;"/>
+                </VBox>
+                <VBox spacing="4" prefWidth="110">
+                    <Label text="PRIX/JOUR (MAD)" textFill="#B7C3D7"><font><Font size="10.0"/></font></Label>
+                    <TextField fx:id="priceField" promptText="ex: 350"
+                               style="-fx-background-color: #02030A; -fx-text-fill: white; -fx-border-color: #1e3a5f; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 10 6 10;"/>
+                </VBox>
+                <VBox spacing="4" alignment="BOTTOM_LEFT">
+                    <Button fx:id="saveButton" text="AJOUTER" onAction="#handleSave"
+                            prefHeight="32" prefWidth="90"
+                            style="-fx-background-color: #2a73ff; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-size: 11px;"/>
+                </VBox>
+                <VBox spacing="4" alignment="BOTTOM_LEFT">
+                    <Button text="EFFACER" onAction="#handleClear"
+                            prefHeight="32" prefWidth="80"
+                            style="-fx-background-color: #334155; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-size: 11px;"/>
+                </VBox>
+            </HBox>
+
+            <Label fx:id="formErrorLabel" text="" textFill="#fa5f7e">
+                <font><Font size="11.0"/></font>
+                <VBox.margin><Insets top="6.0"/></VBox.margin>
+            </Label>
+        </VBox>
+
+        <!-- TABLE HEADER -->
+        <HBox layoutX="30.0" layoutY="228.0"
+              prefHeight="36.0" prefWidth="820.0"
+              alignment="CENTER_LEFT"
+              style="-fx-background-color: #0d1b2a; -fx-background-radius: 8 8 0 0; -fx-padding: 0 10 0 20;">
+            <Label text="Marque / Modele" textFill="#B7C3D7" prefWidth="160"><font><Font size="11.0"/></font></Label>
+            <Label text="Annee" textFill="#B7C3D7" prefWidth="60"><font><Font size="11.0"/></font></Label>
+            <Label text="Plaque" textFill="#B7C3D7" prefWidth="110"><font><Font size="11.0"/></font></Label>
+            <Label text="Prix/Jour" textFill="#B7C3D7" prefWidth="110"><font><Font size="11.0"/></font></Label>
+            <Label text="Statut" textFill="#B7C3D7" prefWidth="110"><font><Font size="11.0"/></font></Label>
+            <Label text="Actions" textFill="#B7C3D7" prefWidth="80"><font><Font size="11.0"/></font></Label>
+        </HBox>
+
+        <!-- CAR LIST -->
+        <ScrollPane layoutX="30.0" layoutY="264.0"
+                    prefHeight="392.0" prefWidth="820.0"
+                    stylesheets="@/css/color.css">
+            <content>
+                <VBox fx:id="carList" prefWidth="818.0" spacing="4.0"
+                      style="-fx-background-color: #02030A;">
+                    <padding><Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/></padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+
+    </AnchorPane>
+
+</AnchorPane>
